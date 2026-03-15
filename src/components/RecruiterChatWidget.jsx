@@ -5,7 +5,7 @@ const initialAssistantMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm Shobhan's AI assistant. Ask me anything about his skills, projects, or hiring details.",
+    "Hi! Feel free to ask anything about Shobhan.",
 }
 
 function normalizeAssistantText(text) {
@@ -140,7 +140,7 @@ function RecruiterChatWidget() {
             {isLoading && (
               <div className="flex justify-start">
                 <div className="max-w-[80%] rounded-2xl rounded-bl-sm bg-slate-800 px-3 py-2 text-slate-300 text-xs italic">
-                  Shobhan&apos;s assistant is typing...
+                  Shobhan is typing...
                 </div>
               </div>
             )}
