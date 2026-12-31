@@ -1,115 +1,122 @@
-import React, { useState } from "react";
-import { FaBars, FaTimes } from "react-icons/fa"; // Import icons for mobile menu
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaBars, FaTimes, FaDownload } from "react-icons/fa";
 
-const Navbar = () => {
+const navLinks = [
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#aboutme" },
+    { name: "Skills", href: "#skills" },
+    { name: "Experience", href: "#experience" },
+    { name: "Projects", href: "#projects" },
+    { name: "Contact", href: "#contactme" },
+];
+
+export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const toggleMenu = () => {
-        setMenuOpen(!menuOpen);
-    };
+    const closeMenu = () => setMenuOpen(false);
 
     return (
-        <nav className="bg-gray-800 p-4 w-full fixed top-0 h-16 flex justify-between items-center left-0 right-0 px-6 z-10">
-            {/* Left side - Logo or title */}
-            <h1 className="text-white text-2xl font-semibold whitespace-nowrap">
-                Web Developer
-            </h1>
+        <motion.nav
+            initial={{ y: -80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            className="fixed left-0 right-0 top-0 z-50 border-b
+        border-white/10 bg-[#070b18]/80 backdrop-blur-xl"
+        >
+            <div className="mx-auto flex h-20 max-w-7xl items-center
+        justify-between px-6 sm:px-10 lg:px-12">
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex justify-center items-center space-x-6">
-                <button
-                    onClick={() =>
-                        document
-                            .getElementById("projects")
-                            .scrollIntoView({ behavior: "smooth" })
-                    }
-                    className="text-white px-4 py-2 rounded-md transition duration-300 hover:bg-yellow-500"
-                >
-                    Projects
-                </button>
-                <button
-                    onClick={() =>
-                        document
-                            .getElementById("contactme")
-                            .scrollIntoView({ behavior: "smooth" })
-                    }
-                    className="text-white px-4 py-2 rounded-md transition duration-300 hover:bg-blue-500"
-                >
-                    Let's Connect
-                </button>
-                <button
-                    onClick={() =>
-                        document
-                            .getElementById("aboutme")
-                            .scrollIntoView({ behavior: "smooth" })
-                    }
-                    className="text-white px-4 py-2 rounded-md transition duration-300 hover:bg-red-500"
-                >
-                    About Me
-                </button>
+                {/* Logo */}
                 <a
-                    href="Shobhan Kumar Rath-Resume.pdf"
-                    download
-                    className="text-white px-4 py-2 rounded-md transition duration-300 bg-green-600 hover:bg-green-500"
+                    href="#home"
+                    onClick={closeMenu}
+                    className="text-xl font-bold tracking-tight text-white"
                 >
-                    Download Resume
+                    Shobhan
+                    <span className="text-violet-400">.</span>
                 </a>
+
+                {/* Desktop navigation */}
+                <div className="hidden items-center gap-7 lg:flex">
+                    {navLinks.map((link) => (
+                        <a
+                            key={link.name}
+                            href={link.href}
+                            className="text-sm font-medium text-slate-400
+                transition-colors duration-200 hover:text-violet-400"
+                        >
+                            {link.name}
+                        </a>
+                    ))}
+
+                    <a
+                        href="Shobhan Kumar Rath-Resume.pdf"
+                        download
+                        className="inline-flex items-center gap-2 rounded-lg
+              border border-violet-400/40 bg-violet-400/10
+              px-4 py-2.5 text-sm font-semibold text-violet-300
+              transition hover:border-violet-400 hover:bg-violet-400/20"
+                    >
+                        <FaDownload size={12} />
+                        Resume
+                    </a>
+                </div>
+
+                {/* Mobile menu button */}
+                <button
+                    type="button"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={menuOpen}
+                    className="rounded-lg border border-white/10 bg-white/5
+            p-3 text-white transition hover:border-violet-400/50
+            lg:hidden"
+                >
+                    {menuOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
+                </button>
             </div>
 
-            {/* Mobile Menu Button */}
-            <button className="md:hidden text-white" onClick={toggleMenu}>
-                {menuOpen ? <FaTimes size={28} /> : <FaBars size={28} />}
-            </button>
+            {/* Mobile navigation */}
+            <AnimatePresence>
+                {menuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden border-t border-white/10
+              bg-[#070b18]/95 lg:hidden"
+                    >
+                        <div className="flex flex-col gap-1 px-6 py-5">
+                            {navLinks.map((link) => (
+                                <a
+                                    key={link.name}
+                                    href={link.href}
+                                    onClick={closeMenu}
+                                    className="rounded-lg px-4 py-3 text-sm font-medium
+                    text-slate-300 transition hover:bg-violet-400/10
+                    hover:text-violet-300"
+                                >
+                                    {link.name}
+                                </a>
+                            ))}
 
-            {/* Mobile Navigation Menu */}
-            <div
-                className={`fixed top-16 right-0 w-2/3 h-screen bg-gray-900 text-white flex flex-col items-center gap-6 p-6 transition-transform duration-300 ${menuOpen ? "translate-x-0" : "translate-x-full"
-                    } md:hidden`}
-            >
-                <button
-                    onClick={() => {
-                        document
-                            .getElementById("projects")
-                            .scrollIntoView({ behavior: "smooth" });
-                        setMenuOpen(false);
-                    }}
-                    className="text-white text-lg px-4 py-2 rounded-md transition duration-300 hover:bg-yellow-500 w-full text-center"
-                >
-                    Projects
-                </button>
-                <button
-                    onClick={() => {
-                        document
-                            .getElementById("contactme")
-                            .scrollIntoView({ behavior: "smooth" });
-                        setMenuOpen(false);
-                    }}
-                    className="text-white text-lg px-4 py-2 rounded-md transition duration-300 hover:bg-blue-500 w-full text-center"
-                >
-                    Let's Connect
-                </button>
-                <button
-                    onClick={() => {
-                        document
-                            .getElementById("aboutme")
-                            .scrollIntoView({ behavior: "smooth" });
-                        setMenuOpen(false);
-                    }}
-                    className="text-white text-lg px-4 py-2 rounded-md transition duration-300 hover:bg-red-500 w-full text-center"
-                >
-                    About Me
-                </button>
-                <a
-                    href="Shobhan Kumar Rath-Resume.pdf"
-                    download
-                    className="text-white text-lg px-4 py-2 rounded-md transition duration-300 bg-green-600 hover:bg-green-500 w-full text-center"
-                    onClick={() => setMenuOpen(false)}
-                >
-                    Download Resume
-                </a>
-            </div>
-        </nav>
+                            <a
+                                href="Shobhan Kumar Rath-Resume.pdf"
+                                download
+                                onClick={closeMenu}
+                                className="mt-2 flex items-center justify-center gap-2
+                  rounded-lg bg-gradient-to-r from-violet-600 to-blue-600
+                  px-4 py-3 text-sm font-semibold text-white"
+                            >
+                                <FaDownload size={13} />
+                                Download Resume
+                            </a>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </motion.nav>
     );
-};
-
-export default Navbar;
+}
