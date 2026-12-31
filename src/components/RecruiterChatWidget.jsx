@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaComments, FaTimes } from 'react-icons/fa'
+const API_URL = import.meta.env.VITE_API_URL;
 
 const initialAssistantMessage = {
   id: 'welcome',
@@ -50,26 +51,23 @@ function RecruiterChatWidget() {
     setIsLoading(true)
 
     try {
-      const response = await fetch(
-        'https://backend-chatbot-api-portfolio.vercel.app/api/chat',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            message: trimmed,
-          }),
+      const response = await fetch(`${API_URL}/api/chat`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-      )
-
-      if (!response.ok) {
-        throw new Error('Failed to get response from assistant.')
-      }
-
+        body: JSON.stringify({
+          message: trimmed,
+        }),
+      });
       const data = await response.json()
+      if (!response.ok) {
+        throw new Error(
+          data.message || data.error || 'Failed to get response.'
+        );
+      }
       const rawText =
-        data.reply || data.message || data.answer || 'Sorry, I could not generate a response.'
+        data.reply || 'Sorry, I could not generate a response.';
       const replyText = normalizeAssistantText(rawText)
 
       const assistantMessage = {
@@ -122,16 +120,14 @@ function RecruiterChatWidget() {
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex ${
-                  message.role === 'user' ? 'justify-end' : 'justify-start'
-                }`}
+                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'
+                  }`}
               >
                 <div
-                  className={`max-w-[80%] rounded-2xl px-3 py-2 whitespace-pre-wrap break-words ${
-                    message.role === 'user'
-                      ? 'bg-blue-600 text-white rounded-br-sm'
-                      : 'bg-slate-800 text-slate-50 rounded-bl-sm'
-                  }`}
+                  className={`max-w-[80%] rounded-2xl px-3 py-2 whitespace-pre-wrap break-words ${message.role === 'user'
+                    ? 'bg-blue-600 text-white rounded-br-sm'
+                    : 'bg-slate-800 text-slate-50 rounded-bl-sm'
+                    }`}
                 >
                   {message.content}
                 </div>
@@ -163,7 +159,7 @@ function RecruiterChatWidget() {
             <button
               type="submit"
               className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-3 py-2 text-xs font-semibold text-white shadow-md hover:from-indigo-400 hover:to-fuchsia-400 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-              disabled={!input.trim()}
+              disabled={!input.trim() || isLoading}
             >
               Send
             </button>
@@ -174,9 +170,8 @@ function RecruiterChatWidget() {
       <button
         type="button"
         onClick={toggleOpen}
-        className={`relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-amber-400 text-white shadow-[0_0_35px_rgba(251,191,36,0.7)] hover:from-indigo-400 hover:via-fuchsia-400 hover:to-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-slate-950 transition-transform duration-200 hover:scale-105 ${
-          !isOpen && hasOnlyWelcome ? 'animate-pulse' : ''
-        }`}
+        className={`relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-amber-400 text-white shadow-[0_0_35px_rgba(251,191,36,0.7)] hover:from-indigo-400 hover:via-fuchsia-400 hover:to-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 focus:ring-offset-slate-950 transition-transform duration-200 hover:scale-105 ${!isOpen && hasOnlyWelcome ? 'animate-pulse' : ''
+          }`}
         aria-label="Open recruiter chat"
       >
         <FaComments className="h-6 w-6 drop-shadow" />

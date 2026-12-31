@@ -4,7 +4,7 @@ import AboutMe from "./components/AboutMe";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import ContactMe from "./components/ContactMe";
-//import RecruiterChatWidget from "./components/RecruiterChatWidget"; 
+import RecruiterChatWidget from "./components/RecruiterChatWidget";
 import Experience from "./components/Experience";
 
 function App() {
@@ -19,6 +19,8 @@ function App() {
         <Experience />
         <Projects />
         <ContactMe />
+
+        <RecruiterChatWidget />
       </main>
     </div>
   );
